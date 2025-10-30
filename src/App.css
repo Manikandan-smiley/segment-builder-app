@@ -1,38 +1,298 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f0f2f5;
+}
+
 .App {
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.segment-page-container {
+  max-width: 1200px;
+  margin: 20px auto;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  height: 80vh; /* Adjust as needed */
+}
+
+.header {
+  background-color: #6200ea; /* A shade of purple */
   color: white;
+  padding: 15px 20px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  font-size: 1.2em;
 }
 
-.App-link {
-  color: #61dafb;
+.header .back-button {
+  cursor: pointer;
+  margin-right: 20px;
+  font-weight: bold;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.main-content {
+  padding: 20px;
+  text-align: left;
+  flex-grow: 1; /* Allows content to push footer down */
+}
+
+.save-segment-button {
+  background-color: #007bff; /* Blue */
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1em;
+  margin-top: 20px;
+}
+
+.save-segment-button:hover {
+  background-color: #0056b3;
+}
+
+/* Popup Styles */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: flex-end; /* Align to the right */
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-content {
+  background: white;
+  width: 450px; /* Width of the popup panel */
+  height: 100vh; /* Full height */
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.popup-header {
+  background-color: #6200ea; /* Purple */
+  color: white;
+  padding: 15px 20px;
+  text-align: left;
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+.popup-header .back-button {
+  cursor: pointer;
+}
+
+.popup-body {
+  padding: 20px;
+  text-align: left;
+  flex-grow: 1; /* Allows the body to take up available space */
+  overflow-y: auto; /* Enable scrolling if content overflows */
+}
+
+.popup-body label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #333;
+  font-size: 0.9em;
+}
+
+.popup-body input[type='text'] {
+  width: calc(100% - 20px);
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1em;
+}
+
+.query-info {
+  font-size: 0.85em;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.schema-indicators {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 0.8em;
+  color: #555;
+}
+
+.schema-indicators span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+  margin-left: 15px;
+}
+
+.user-traits-indicator {
+  background-color: #28a745; /* Green */
+}
+
+.group-traits-indicator {
+  background-color: #dc3545; /* Red */
+}
+
+.selected-schemas-container {
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 10px;
+  min-height: 100px;
+  margin-bottom: 20px;
+  background-color: #e3f2fd; /* Light blue background for the "blue box" */
+}
+
+.schema-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.schema-item .indicator {
+  background-color: #28a745; /* User Traits color for selected schemas */
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.schema-dropdown {
+  flex-grow: 1;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-right: 10px;
+  font-size: 0.9em;
+  background-color: white;
+}
+
+.remove-schema-btn {
+  background-color: #dc3545; /* Red */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  width: 28px;
+  height: 28px;
+  font-size: 1.2em;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.remove-schema-btn:hover {
+  background-color: #c82333;
+}
+
+.add-schema-section {
+  display: flex;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.add-schema-section .indicator {
+  background-color: #a0a0a0; /* Grey for general placeholder */
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.add-new-schema-btn {
+  background-color: #007bff; /* Blue */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  width: 28px;
+  height: 28px;
+  font-size: 1.2em;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 10px;
+  flex-shrink: 0;
+}
+
+.add-new-schema-btn:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+.add-new-schema-btn:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+
+.add-new-schema-link {
+  color: #007bff;
+  cursor: pointer;
+  margin-left: 15px;
+  font-size: 0.9em;
+  white-space: nowrap; /* Prevent line break */
+}
+
+.add-new-schema-link:hover {
+  text-decoration: underline;
+}
+
+.popup-footer {
+  padding: 15px 20px;
+  border-top: 1px solid #eee;
+  text-align: right;
+  background-color: #f8f9fa;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px; /* Space between buttons */
+}
+
+.save-segment-btn {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9em;
+}
+
+.save-segment-btn:hover {
+  background-color: #0056b3;
+}
+
+.cancel-btn {
+  background-color: #6c757d; /* Grey */
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9em;
+}
+
+.cancel-btn:hover {
+  background-color: #5a6268;
 }
